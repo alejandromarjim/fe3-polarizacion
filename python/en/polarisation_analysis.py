@@ -78,16 +78,19 @@ ax2.plot(a, I - malus(a, *p), 'o-'); ax2.set_ylabel('residual'); ax2.grid()
 ax2.set_xlabel('analyser angle (degrees)')
 plt.show()
 
-# --- 3. Stokes vector with four measurements
-# With ideal polarisers, I_H + I_V = I_total, I_45 + I_-45 = I_total and I_CD + I_CI = I_total,
-# so four measurements are enough: S1 = I_total - 2*I_V, S2 = 2*I_45 - I_total, S3 = 2*I_CD - I_total.
-# Write your measurements: [I_total, I_V, I_45, I_CD] for each case
+# --- 3. Stokes vector
+# Six measurements per case, as in Part III of the lab script: S0 = I_H + I_V, S1 = I_H - I_V,
+# S2 = I_+45 - I_-45, S3 = I_CD - I_CI. The sum of each pair should equal S0;
+# if a measurement is missing, use the four-measurement eq. of the lab script (for example I_CI = S0 - I_CD).
+# Write your measurements: [I_H, I_V, I_+45, I_-45, I_CD, I_CI] for each case
 # (the sample ones are simulated: linear at +30 degrees and an elliptical one)
-casos = {'case A': [1850, 466, 1722, 921],
-         'case B': [1850, 459, 1331, 1613]}
-for nombre, (It, IV, I45, ICD) in casos.items():
-    S = np.array([It, It - 2 * IV, 2 * I45 - It, 2 * ICD - It]) / It    # normalised
-    P = np.sqrt(S[1]**2 + S[2]**2 + S[3]**2)                            # degree of polarisation
-    psi = 0.5 * np.degrees(np.arctan2(S[2], S[1]))                      # ellipse orientation
-    chi = 0.5 * np.degrees(np.arcsin(S[3] / P))                         # ellipticity
-    print(f'{nombre}: S = ({S[0]:.2f}, {S[1]:.2f}, {S[2]:.2f}, {S[3]:.2f}),  P = {P:.2f},  psi = {psi:.1f}, chi = {chi:.1f} degrees')
+casos = {'case A': [1276, 424, 1588, 116, 853, 846],
+         'case B': [1271, 428, 1220, 480, 1489, 214]}
+for nombre, I in casos.items():
+    S = np.array([I[0] + I[1], I[0] - I[1], I[2] - I[3], I[4] - I[5]])
+    s = S / S[0]                                                         # normalised
+    P = np.sqrt(s[1]**2 + s[2]**2 + s[3]**2)                            # degree of polarisation
+    psi = 0.5 * np.degrees(np.arctan2(s[2], s[1]))                      # ellipse orientation
+    chi = 0.5 * np.degrees(np.arcsin(s[3] / P))                         # ellipticity
+    print(f'{nombre}: s = ({s[0]:.2f}, {s[1]:.2f}, {s[2]:.2f}, {s[3]:.2f}),  P = {P:.2f},  psi = {psi:.1f}, chi = {chi:.1f} degrees')
+    print(f'   sum of each pair: {I[0]+I[1]:.0f}, {I[2]+I[3]:.0f}, {I[4]+I[5]:.0f}')

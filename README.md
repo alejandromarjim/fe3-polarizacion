@@ -2,7 +2,7 @@
 
 *[English below](#english)*
 
-Análisis de las tres partes cuantitativas de la práctica (ángulo de Brewster con ajuste de Fresnel, ley de Malus con polarizadores reales y vector de Stokes con cuatro medidas) y un código de partida para la herramienta computacional (simulador de la elipse de polarización). Se puede trabajar en **MATLAB** o en **Python**.
+Análisis de las tres partes cuantitativas de la práctica (ángulo de Brewster con ajuste de Fresnel, ley de Malus con polarizadores reales y vector de Stokes con las seis medidas del guion) y un código de partida para la herramienta computacional (simulador de la elipse de polarización). Se puede trabajar en **MATLAB** o en **Python**.
 
 **Carpetas:** elija la de MATLAB o la de Python; las dos hacen lo mismo.
 - `matlab/`: los programas de MATLAB (en `matlab/en/`, con los comentarios en inglés).
@@ -13,7 +13,7 @@ Análisis de las tres partes cuantitativas de la práctica (ángulo de Brewster 
 
 - `brewster_ejemplo.csv`: ángulo de incidencia (grados), $I_p$ e $I_s$ (µW), reflejadas por un vidrio de $n = 1{,}62$.
 - `malus_ejemplo.csv`: ángulo del analizador (grados) e $I$ (µW), con el cero del analizador desplazado 8° y un 1,5 % de fuga.
-- Las cuatro intensidades de los dos casos de Stokes (lineal a +30° y una elíptica) están escritas en el propio programa.
+- Las seis intensidades de los dos casos de Stokes (lineal a +30° y una elíptica) están escritas en el propio programa.
 
 Los datos de ejemplo son de **otro sistema** distinto del de la práctica (un vidrio de índice 1,62 y otros estados de polarización), así que sirven para aprender a usar el código, no para el informe.
 
@@ -25,7 +25,7 @@ Los datos de ejemplo son de **otro sistema** distinto del de la práctica (un vi
 
 | Archivo | Para qué |
 |---|---|
-| `matlab/analisis_polarizacion.m` | Parte I: $\theta_B$ y $n'$ con el mínimo de $I_p$ y con un ajuste de Fresnel a las dos curvas. Parte II: ajuste de Malus $I = A\cos^2(\theta-\theta_0) + I_\text{min}$. Parte III: vector de Stokes normalizado, grado de polarización y forma de la elipse. Sus datos: `brewster.csv` y `malus.csv`; las intensidades de Stokes se escriben en el programa. |
+| `matlab/analisis_polarizacion.m` | Parte I: $\theta_B$ y $n'$ con el mínimo de $I_p$ y con un ajuste de Fresnel a las dos curvas. Parte II: ajuste de Malus $I = A\cos^2(\theta-\theta_0) + I_\text{min}$. Parte III: vector de Stokes normalizado (seis medidas), grado de polarización, forma de la elipse y comprobación de que las tres parejas suman lo mismo. Sus datos: `brewster.csv` y `malus.csv`; las intensidades de Stokes se escriben en el programa. |
 | `matlab/starter_code_elipse.m` | **Código de partida** del simulador de la elipse: ya dibuja la trayectoria del campo con un deslizador para $\delta$. Faltan los deslizadores de $E_{0x}$ y $E_{0y}$, los parámetros de Stokes, la animación y el sentido de giro (están marcados con `TODO`). Ejecútelo escribiendo `starter_code_elipse`. |
 
 **Necesita:** MATLAB R2019a o posterior (usa `readmatrix`), sin toolboxes. Ejecute los programas desde la carpeta `matlab/` (o `matlab/en/`). El código de partida usa `uicontrol`; si lo prefiere, pase después la idea a App Designer.
@@ -57,7 +57,7 @@ Física Experimental III · Grado en Física · Universidad de Castilla-La Manch
 <a id="english"></a>
 # English: Polarisation: Malus, Fresnel and Stokes vector
 
-Analysis of the three quantitative parts of the experiment (Brewster angle with a Fresnel fit, Malus law with real polarisers and Stokes vector with four measurements) and starter code for the computational tool (polarisation ellipse simulator). You can work in **MATLAB** or in **Python**.
+Analysis of the three quantitative parts of the experiment (Brewster angle with a Fresnel fit, Malus law with real polarisers and Stokes vector with the six measurements of the lab script) and starter code for the computational tool (polarisation ellipse simulator). You can work in **MATLAB** or in **Python**.
 
 **Folders:** choose the MATLAB one or the Python one; both do the same.
 - `matlab/`: the MATLAB programs (in `matlab/en/`, with comments in English).
@@ -68,7 +68,7 @@ Analysis of the three quantitative parts of the experiment (Brewster angle with 
 
 - `brewster_ejemplo.csv`: angle of incidence (degrees), $I_p$ and $I_s$ (µW), reflected by a glass with $n = 1.62$.
 - `malus_ejemplo.csv`: analyser angle (degrees) and $I$ (µW), with the analyser zero shifted by 8° and 1.5 % leakage.
-- The four intensities of the two Stokes cases (linear at +30° and an elliptical one) are written in the program itself.
+- The six intensities of the two Stokes cases (linear at +30° and an elliptical one) are written in the program itself.
 
 The sample data come from **a different system** from the one in the lab session (a glass of index 1.62 and other polarisation states), so they are for learning to use the code, not for the report.
 
@@ -80,7 +80,7 @@ The sample data come from **a different system** from the one in the lab session
 
 | File | Purpose |
 |---|---|
-| `matlab/en/polarisation_analysis.m` | Part I: $\theta_B$ and $n'$ from the minimum of $I_p$ and with a Fresnel fit to both curves. Part II: Malus fit $I = A\cos^2(\theta-\theta_0) + I_\text{min}$. Part III: normalised Stokes vector, degree of polarisation and shape of the ellipse. Your data: `brewster.csv` and `malus.csv`; the Stokes intensities are written in the program. |
+| `matlab/en/polarisation_analysis.m` | Part I: $\theta_B$ and $n'$ from the minimum of $I_p$ and with a Fresnel fit to both curves. Part II: Malus fit $I = A\cos^2(\theta-\theta_0) + I_\text{min}$. Part III: normalised Stokes vector (six measurements), degree of polarisation, shape of the ellipse and check that the three pairs add up to the same value. Your data: `brewster.csv` and `malus.csv`; the Stokes intensities are written in the program. |
 | `matlab/en/starter_code_ellipse.m` | **Starter code** for the ellipse simulator: it already draws the path of the field with a slider for $\delta$. The sliders for $E_{0x}$ and $E_{0y}$, the Stokes parameters, the animation and the sense of rotation are missing (marked with `TODO`). Run it by typing `starter_code_ellipse`. |
 
 **Requires:** MATLAB R2019a or later (it uses `readmatrix`), no toolboxes. Run the programs from the `matlab/` folder (or `matlab/en/`). The starter code uses `uicontrol`; if you prefer, move the idea to App Designer later.

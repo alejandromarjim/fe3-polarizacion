@@ -78,16 +78,19 @@ ax2.plot(a, I - malus(a, *p), 'o-'); ax2.set_ylabel('residuo'); ax2.grid()
 ax2.set_xlabel('angulo del analizador (grados)')
 plt.show()
 
-# --- 3. Vector de Stokes con cuatro medidas
-# Con polarizadores ideales, I_H + I_V = I_total, I_45 + I_-45 = I_total e I_CD + I_CI = I_total,
-# asi que bastan cuatro medidas: S1 = I_total - 2*I_V, S2 = 2*I_45 - I_total, S3 = 2*I_CD - I_total.
-# Escriba sus medidas: [I_total, I_V, I_45, I_CD] para cada caso
+# --- 3. Vector de Stokes
+# Seis medidas por caso, como en la Parte III del guion: S0 = I_H + I_V, S1 = I_H - I_V,
+# S2 = I_+45 - I_-45, S3 = I_CD - I_CI. Las sumas de cada pareja deberian ser iguales a S0;
+# si falta una medida, use la ec. de cuatro medidas del guion (por ejemplo I_CI = S0 - I_CD).
+# Escriba sus medidas: [I_H, I_V, I_+45, I_-45, I_CD, I_CI] para cada caso
 # (los de ejemplo son simulados: lineal a +30 grados y una eliptica)
-casos = {'caso A': [1850, 466, 1722, 921],
-         'caso B': [1850, 459, 1331, 1613]}
-for nombre, (It, IV, I45, ICD) in casos.items():
-    S = np.array([It, It - 2 * IV, 2 * I45 - It, 2 * ICD - It]) / It    # normalizado
-    P = np.sqrt(S[1]**2 + S[2]**2 + S[3]**2)                            # grado de polarizacion
-    psi = 0.5 * np.degrees(np.arctan2(S[2], S[1]))                      # orientacion de la elipse
-    chi = 0.5 * np.degrees(np.arcsin(S[3] / P))                         # elipticidad
-    print(f'{nombre}: S = ({S[0]:.2f}, {S[1]:.2f}, {S[2]:.2f}, {S[3]:.2f}),  P = {P:.2f},  psi = {psi:.1f}, chi = {chi:.1f} grados')
+casos = {'caso A': [1276, 424, 1588, 116, 853, 846],
+         'caso B': [1271, 428, 1220, 480, 1489, 214]}
+for nombre, I in casos.items():
+    S = np.array([I[0] + I[1], I[0] - I[1], I[2] - I[3], I[4] - I[5]])
+    s = S / S[0]                                                         # normalizado
+    P = np.sqrt(s[1]**2 + s[2]**2 + s[3]**2)                            # grado de polarizacion
+    psi = 0.5 * np.degrees(np.arctan2(s[2], s[1]))                      # orientacion de la elipse
+    chi = 0.5 * np.degrees(np.arcsin(s[3] / P))                         # elipticidad
+    print(f'{nombre}: s = ({s[0]:.2f}, {s[1]:.2f}, {s[2]:.2f}, {s[3]:.2f}),  P = {P:.2f},  psi = {psi:.1f}, chi = {chi:.1f} grados')
+    print(f'   sumas de cada pareja: {I[0]+I[1]:.0f}, {I[2]+I[3]:.0f}, {I[4]+I[5]:.0f}')
